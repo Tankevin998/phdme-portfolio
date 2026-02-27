@@ -1,0 +1,82 @@
+{
+  "dataset_name": "string_v3_derivatives",
+  "description": "1D wave equation derivative data for physics-informed diffusion models",
+  "physics": {
+    "equation": "\u2202\u00b2u/\u2202t\u00b2 = c\u00b2 \u2202\u00b2u/\u2202x\u00b2",
+    "wave_speed": 1.0,
+    "boundary_conditions": "Fixed ends (u(0,t) = u(L,t) = 0)"
+  },
+  "train_samples": 10000,
+  "valid_samples": 1000,
+  "total_samples": 11000,
+  "channels": [
+    "p_field",
+    "full_p",
+    "q_field",
+    "full_q"
+  ],
+  "channel_labels": [
+    "\u2202u/\u2202t (initial condition)",
+    "\u2202u/\u2202t (full evolution)",
+    "\u2202u/\u2202x (initial condition)",
+    "\u2202u/\u2202x (full evolution)"
+  ],
+  "spatial_dim": 64,
+  "temporal_dim": 64,
+  "dtype": "float64",
+  "shape_per_sample": [
+    4,
+    64,
+    64
+  ],
+  "elements_per_sample": 16384,
+  "estimated_size_gb": 1.44,
+  "normalization": {
+    "train": {
+      "global_normalization_params": {
+        "p_derivative": {
+          "mode": "minmax",
+          "data_min": -30.979253882204016,
+          "data_max": 26.466266427905364,
+          "norm_min": -1,
+          "norm_max": 1
+        },
+        "q_derivative": {
+          "mode": "minmax",
+          "data_min": -36.749759302534954,
+          "data_max": 29.352342409331293,
+          "norm_min": -1,
+          "norm_max": 1
+        }
+      },
+      "normalization_type": "global_per_derivative",
+      "description": "Each derivative type normalized using its own global statistics",
+      "sample_count": 10000,
+      "derivative_method": "central_difference",
+      "smoothing_sigma": 0.5
+    },
+    "valid": {
+      "global_normalization_params": {
+        "p_derivative": {
+          "mode": "minmax",
+          "data_min": -21.04928412016978,
+          "data_max": 24.116463859790038,
+          "norm_min": -1,
+          "norm_max": 1
+        },
+        "q_derivative": {
+          "mode": "minmax",
+          "data_min": -30.019950688979982,
+          "data_max": 26.58929458656499,
+          "norm_min": -1,
+          "norm_max": 1
+        }
+      },
+      "normalization_type": "global_per_derivative",
+      "description": "Each derivative type normalized using its own global statistics",
+      "sample_count": 1000,
+      "derivative_method": "central_difference",
+      "smoothing_sigma": 0.5
+    }
+  }
+}
